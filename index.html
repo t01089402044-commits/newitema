@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TECHSKIN 2027 SS · NEW ITEM</title>
+<meta name="claude:search" content="테크스킨 2027 SS 상품 목록 페이지. 상단의 전체 상품과 신규 상품 두 버튼으로 전환하고, 미니맵 시트의 품목·섹션 순서대로 상품 카드를 보여줍니다. 카드에는 러닝·단종·품절 상태만 표시하고, 이미지를 누르면 제품 이미지 제안서와 재원이 크게 열립니다. 밝은 톤의 카탈로그형 상품맵입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#141414,#f2f2f0);--mut:light-dark(#6b6b6b,#a3a3a0);--line:light-dark(#e6e6e3,#2a2b2d);--card:light-dark(#f4f4f1,#1c1d1f);--acc:#b8f5d0;--accInk:#0d3b22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line);padding:28px 0 22px}
+.brand{font:700 13px/1 "Space Grotesk",sans-serif;color:var(--mut)}
+h1{font:700 clamp(30px,5vw,46px)/1.05 "Space Grotesk","Noto Sans KR",sans-serif;margin:8px 0 20px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px}
+.tab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:14px 20px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);cursor:pointer;text-align:start}
+.tab b{font-size:20px;line-height:1.2}.tab b small{display:block;font:700 12px/1.2 "Space Grotesk",sans-serif;opacity:.7;margin-top:3px}
+h1 em{font-style:normal;font-size:.5em;color:var(--mut);margin-left:6px}
+.grp>h2 small{font:700 13px "Space Grotesk",sans-serif;margin-left:8px;opacity:.75}.tab span{font:700 28px/1 "Space Grotesk",sans-serif}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible,.cardimg:focus-visible{outline:3px solid #2a9d63;outline-offset:3px}
+</style>
+<header><div class="wrap">
+<div class="brand">TECHSKIN 2027 SS</div>
+<h1>상품 목록 <em>PRODUCT LIST</em></h1>
+<div class="tabs" role="tablist">
+<button class="tab" id="t-all" role="tab" aria-selected="true" data-v="all"><b>전체 상품<small>ALL ITEMS</small></b><span id="c-all"></span></button>
+<button class="tab" id="t-new" role="tab" aria-selected="false" data-v="new"><b>신규 상품<small>NEW ITEMS</small></b><span id="c-new"></span></button>
+</div>
+</div></header>
+<style>
+main{padding:8px 0 60px}
+.grp{margin-top:34px}
+.grp>h2{font:700 24px/1.2 "Noto Sans KR",sans-serif;margin:0 0 4px;padding:10px 14px;background:var(--acc);color:var(--accInk);border-radius:10px}
+.sec{margin-top:22px}
+.sec>h3{font-size:17px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline}
+.sec>h3 small{color:var(--mut);font-weight:400;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px}
+.cardimg{position:relative;display:block;width:100%;aspect-ratio:1;border:0;padding:0;border-radius:12px;background:#f4f4f1;overflow:hidden;cursor:zoom-in}
+.cardimg img{width:100%;height:100%;object-fit:contain;display:block}
+.cardimg.noimg{display:grid;place-items:center;color:#999;font-size:13px;cursor:default}
+.nm{font-size:15px;font-weight:500;line-height:1.35}
+.bds{position:absolute;left:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.bd.new{background:#1f6bff;color:#fff;border-color:#1f6bff}
+.bd{font:700 11px/1.3 "Space Grotesk",sans-serif;letter-spacing:.02em;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:#fff;color:#141414;border:1px solid #d7d7d2}
+.bd.run{background:#141414;color:#fff;border-color:#141414}
+.bd.end{background:#e8e8e4;color:#6b6b6b}
+.bd.out{background:#e8251a;color:#fff;border-color:#e8251a}
+.bd.go{background:#b8f5d0;color:#0d3b22;border-color:#8ee0b0}
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.9);display:none;z-index:9;overflow:auto;padding:12px 8px 40px;overscroll-behavior:contain}
+.lb.on{display:block}
+.lb figure{margin:0 auto;width:min(100%,960px)}
+.lb img{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+.lb figcaption{color:#fff;font-weight:700;font-size:18px;margin:0 56px 10px 4px}
+.lbx{z-index:10}
+.lbx{position:fixed;right:14px;top:12px;width:48px;height:48px;border-radius:99px;border:0;background:#fff;color:#141414;font-size:24px;cursor:pointer}
+</style>
+<main class="wrap" id="list"></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="제품 이미지"><button class="lbx" id="lbx" aria-label="닫기">×</button><figure><figcaption id="lbcap"></figcaption><img id="lbimg" alt=""></figure></div>
+<script id="data" type="application/json">[{"title": "가방류 / 커버류", "sections": [{"title": "스탠드캐디백", "items": [{"name": "홀로그램 스탠드 캐디백", "status": "단종예정", "img": "old/o2215312.jpg"}, {"name": "투어 플렉스 스탠드 캐디백", "status": "단종예정", "img": "old/o8327600.jpg"}, {"name": "투어 플렉스 네온 스탠드 캐디백", "status": "단종예정", "img": "old/o19497153.jpg"}]}, {"title": "하프백", "items": [{"name": "미니멀 스탠드 하프백", "status": "단종예정", "img": "old/o55506864.jpg"}, {"name": "투어 플렉스 스탠딩 하프 쿼터백", "status": "러닝", "img": "old/o89530683.jpg"}]}, {"title": "휠보스톤백", "items": [{"name": "홀로그램 트롤리 휠 보스턴 백", "status": "러닝", "img": "old/o4847988.jpg"}, {"name": "투어 플렉스 트롤리 휠 보스턴 백", "status": "러닝", "img": "old/o18004921.jpg"}, {"name": "투어 플렉스 네온 트롤리 휠 보스턴 백", "status": "단종예정", "img": "old/o80956470.jpg"}]}, {"title": "더플보스톤백", "items": [{"name": "스포츠라이트 메쉬백", "status": "단종예정", "img": "old/o69233224.jpg"}, {"name": "쇼퍼형 보스톤백", "status": "러닝", "img": "old/shopper_run.jpg"}, {"name": "클램셀 더플백", "status": "신규", "img": "hero/H20.jpg", "land": "land/L20.jpg"}, {"name": "필드 라커 더플백", "status": "신규", "img": "hero/H21.jpg", "land": "land/L21.jpg"}, {"name": "쇼퍼형 보스톤백 신형", "status": "신규", "img": "hero/H08.jpg", "land": "land/L08.jpg"}]}, {"title": "토드백", "items": [{"name": "홀로그램 토드백", "status": "단종예정", "img": "old/o74097012.jpg"}, {"name": "홀로그램 클리어 카트 토트백", "status": "단종예정", "img": "old/o52766253.jpg"}, {"name": "기본스타일 토드백", "status": "신규", "img": "hero/H04.jpg", "land": "land/L04.jpg"}]}, {"title": "파우치백", "items": [{"name": "빅사이즈 멀티 파우치백", "status": "단종예정", "img": "old/o90707564.jpg"}, {"name": "S+빅사이즈 파우치백", "status": "단종예정", "img": "old/o35716189.jpg"}, {"name": "카트 멀티 파우치", "status": "단종예정", "img": "old/o62949648.jpg"}, {"name": "투핸들 투지퍼 파우치", "status": "러닝", "img": "old/o26154571.jpg"}]}, {"title": "신발주머니", "items": [{"name": "더블 슈즈백", "status": "신규", "img": "hero/H16.jpg", "land": "land/L16.jpg"}]}, {"title": "볼주머니", "items": [{"name": "컬러컬렉션 골프 볼주머니", "status": "단종예정", "img": "old/o19094781.jpg"}]}, {"title": "드라이버커버", "items": [{"name": "컬러컬렉션 드라이버커버", "status": "단종예정", "img": "old/o49689191.jpg"}, {"name": "테크스킨 홀로그램 드라이버커버", "status": "단종예정", "img": "old/o33675951.jpg"}]}, {"title": "우드커버", "items": [{"name": "컬러컬렉션 우드커버", "status": "단종예정", "img": "old/o55852023.jpg"}, {"name": "홀로그램 우드/유틸커버", "status": "단종예정", "img": "old/o83193807.jpg"}]}, {"title": "유틸커버", "items": [{"name": "컬러컬렉션 유틸리티커버", "status": "단종예정", "img": "old/o590054.jpg"}, {"name": "홀로그램 우드/유틸커버", "status": "단종예정", "img": "old/o83193807.jpg"}]}, {"title": "아이언커버", "items": [{"name": "홀로그램 아이언커버", "status": "단종예정", "img": "old/o45117771.jpg"}, {"name": "안트레치아토 아이언커버", "status": "러닝", "img": "old/o16290010.jpg"}, {"name": "컬러컬렉션 아이언커버", "status": "러닝", "img": "old/o95244218.jpg"}]}, {"title": "퍼터커버", "items": [{"name": "컬러컬렉션 일자형 퍼터커버", "status": "단종예정", "img": "old/o50298712.jpg"}, {"name": "컬러컬렉션 말렛형 퍼터커버", "status": "단종예정", "img": "old/o97953909.jpg"}, {"name": "홀로그램 말렛 퍼터커버", "status": "단종예정", "img": "old/o29203633.jpg"}, {"name": "안트레치아토 퍼터커버", "status": "러닝", "img": "old/o85281389.jpg"}, {"name": "안트레치아토 퍼터커버", "status": "러닝", "img": "old/o85281389.jpg"}, {"name": "제로토크 퍼터 전용 퍼터커버", "status": "러닝", "img": "old/o40702189.jpg"}]}, {"title": "일반 항공커버", "items": [{"name": "경량 트레블 항공커버", "status": "러닝", "img": "old/o17096643.jpg"}, {"name": "밀리터리 경량 트레블 항공커버", "status": "러닝", "img": "old/o1204176.jpg"}, {"name": "홀로그램 항공커버", "status": "러닝", "img": "old/o55568453.jpg"}, {"name": "경량 트레블 항공커버", "status": "러닝", "img": "old/o17096643.jpg"}, {"name": "투어쉴드 항공커버", "status": "러닝", "img": "old/o6826704.jpg"}]}, {"title": "휠 항공커버", "items": [{"name": "휠 항공커버", "status": "신규", "img": "hero/H15.jpg", "land": "land/L15.jpg"}]}]}, {"title": "잡화/의류", "sections": [{"title": "레인웨어", "items": [{"name": "레인플렉스 레인코트", "status": "러닝", "img": "old/o64827198.jpg"}, {"name": "레인플렉스 투피스", "status": "러닝", "img": "old/o40807852.jpg"}]}, {"title": "우산", "items": [{"name": "75슬라이드 우산", "status": "단종예정", "img": "old/o23724225.jpg"}, {"name": "75 경량 우산", "status": "신규", "img": "hero/H17.jpg", "land": "land/L17.jpg"}, {"name": "75 풀카본 초경량 우산", "status": "신규", "img": "hero/H18.jpg", "land": "land/L18.jpg"}]}, {"title": "이너웨어", "items": [{"name": "이너웨어 쿨티셔츠", "status": "러닝", "img": "old/o95243961.jpg"}, {"name": "하프매쉬 이너웨어", "status": "러닝", "img": "old/o45562920.jpg"}, {"name": "쿨 크롭 이너웨어", "status": "러닝", "img": "old/o61054138.jpg"}, {"name": "라운드넥 겨울 방한 레이어", "status": "러닝", "img": "old/o6603270.jpg"}, {"name": "터틀넥 겨울 방한 레이어", "status": "러닝", "img": "old/o18228981.jpg"}, {"name": "풀매쉬 이너웨어", "status": "신규", "img": "hero/H03.jpg", "land": "land/L03.jpg"}]}, {"title": "볼레로", "items": [{"name": "볼레로 기본형", "status": "신규", "img": "hero/H06.jpg", "land": "land/L06.jpg"}, {"name": "볼레로 라운드형", "status": "신규", "img": "hero/H06.jpg", "land": "land/L06.jpg"}]}, {"title": "토시", "items": [{"name": "아이스테크 쿨토시", "status": "러닝", "img": "old/o18034181.jpg"}, {"name": "스타킹 팔토시", "status": "러닝", "img": "old/o49402755.jpg"}, {"name": "UV차단 손등토시", "status": "러닝", "img": "old/o12580051.jpg"}]}, {"title": "스타킹/레깅스", "items": [{"name": "니하이 골프스타킹", "status": "러닝", "img": "old/o72806480.jpg"}, {"name": "누드 무발 골프스타킹", "status": "러닝", "img": "old/o58534439.jpg"}, {"name": "기모 스타킹", "status": "러닝", "img": "old/o14157917.jpg"}, {"name": "유발형 스타킹", "status": "신규", "img": "hero/H12.jpg", "land": "land/L12.jpg"}]}, {"title": "모자", "items": [{"name": "레인플렉스 골프 버킷햇", "status": "러닝", "img": "old/o12757993.jpg"}, {"name": "넥커버 버킷햇", "status": "러닝", "img": "old/o8044223.jpg"}, {"name": "여성용 리본 버킷햇", "status": "러닝", "img": "old/o44382372.jpg"}, {"name": "베이직 선쉐이드 버킷햇", "status": "신규", "img": "hero/H01.jpg", "land": "land/L01.jpg"}, {"name": "선글라스 홀더 볼캡", "status": "신규", "img": "hero/H05.jpg", "land": "land/L05.jpg"}, {"name": "라피아 썬캡", "status": "신규", "img": "hero/H07.jpg", "land": "land/L07.jpg"}]}, {"title": "방한 모자", "items": [{"name": "퀼팅 이어플랩 볼캡", "status": "러닝", "img": "old/o58247578.jpg"}, {"name": "귀마개 방한 이어플랩 볼캡", "status": "러닝", "img": "old/o15567846.jpg"}, {"name": "와펜로고 패딩 버킷햇", "status": "단종예정", "img": "old/o18025203.jpg"}, {"name": "남성 퍼 이어플랩 캡", "status": "단종예정", "img": "old/o40713253.jpg"}, {"name": "양털 후리스 이어머프 캡", "status": "단종예정", "img": "old/o96876473.jpg"}, {"name": "리버시블 트루퍼 캡", "status": "단종예정", "img": "old/o84540895.jpg"}, {"name": "패딩 귀달이 캡", "status": "단종예정", "img": "old/o67603412.jpg"}, {"name": "퍼 리본 코듀로이 모자", "status": "단종예정", "img": "old/o23040756.jpg"}, {"name": "패딩 버킷햇", "status": "단종예정", "img": "old/o52816256.jpg"}, {"name": "코듀로이 이어머프 버킷햇", "status": "단종예정", "img": "old/o7788600.jpg"}, {"name": "코듀로이 이어플랩 볼캡", "status": "단종예정", "img": "old/o80985884.jpg"}]}, {"title": "방한 용품", "items": [{"name": "패딩 리버시블 넥워머", "status": "러닝", "img": "old/o22330937.jpg"}, {"name": "폴라폴리스 넥워머", "status": "러닝", "img": "old/o22615840.jpg"}, {"name": "패딩 넥워머", "status": "러닝", "img": "old/o24502589.jpg"}, {"name": "패딩 블랭킷", "status": "러닝", "img": "old/o25533401.jpg"}, {"name": "플리스 블랭킷", "status": "러닝", "img": "old/o10740162.jpg"}, {"name": "패딩 귀마개", "status": "러닝", "img": "old/o22304185.jpg"}]}, {"title": "양말/니삭스", "items": [{"name": "쿨링 니삭스", "status": "러닝", "img": "old/o25439899.jpg"}, {"name": "쿠션 시스루 니삭스", "status": "러닝", "img": "old/o49037506.jpg"}, {"name": "컬러컬렉션 양말", "status": "러닝", "img": "old/o43978719.jpg"}, {"name": "스니커즈 골프양말", "status": "러닝", "img": "old/o28270870.jpg"}, {"name": "단목 골프양말", "status": "러닝", "img": "old/o85425025.jpg"}, {"name": "중목 골프양말", "status": "러닝", "img": "old/o9078103.jpg"}, {"name": "RE:RUN 러닝양말", "status": "러닝", "img": "old/o29105179.jpg"}, {"name": "쿨링 니삭스 블랙컬러", "status": "신규", "img": "hero/H14.jpg", "land": "land/L14.jpg"}, {"name": "쿠션 시스루 니삭스 블랙컬러", "status": "신규", "img": "hero/H13.jpg", "land": "land/L13.jpg"}]}, {"title": "마스크", "items": [{"name": "UV차단 귀걸이 마스크", "status": "러닝", "img": "old/o60576878.jpg"}, {"name": "롱넥 자외선차단 마스크", "status": "러닝", "img": "old/o1739502.jpg"}, {"name": "귀걸이 쿨매쉬 마스크", "status": "러닝", "img": "old/o10801290.jpg"}, {"name": "롱넥 겨울 방한 마스크", "status": "러닝", "img": "old/o81301005.jpg"}, {"name": "방한 워머 마스크", "status": "러닝", "img": "old/o68066730.jpg"}, {"name": "풀커버 방한 바라클라바", "status": "러닝", "img": "old/o11875223.jpg"}, {"name": "UV쉴드 오픈형 마스크", "status": "신규", "img": "hero/H02.jpg", "land": "land/L02.jpg"}]}, {"title": "선글라스", "items": [{"name": "UV400 변색 편광 V1 선글라스", "status": "러닝", "img": "old/o49773259.jpg"}, {"name": "V5 모델 접이식", "status": "신규", "img": "hero/HV5.jpg", "land": "land/LV5.jpg"}]}]}, {"title": "기능성제품 / 악세사리 / 골프티", "sections": [{"title": "후드커버", "items": [{"name": "반투명 후드커버", "status": "러닝", "img": "old/o33674955.jpg"}, {"name": "투명 후드커버", "status": "러닝", "img": "old/o4979137.jpg"}, {"name": "홀로그램 후드커버", "status": "러닝", "img": "old/o4406150.jpg"}, {"name": "파미 홀로그램 후드커버", "status": "러닝", "img": "old/o7563154.jpg"}]}, {"title": "레그홀더", "items": [{"name": "스탠드 락 레그홀더", "status": "러닝", "img": "old/o39617256.jpg"}]}, {"title": "골프티", "items": [{"name": "컨트롤 골프티", "status": "러닝", "img": "old/o47295442.jpg"}, {"name": "네온플러스 골프티", "status": "러닝", "img": "old/o21224970.jpg"}, {"name": "로켓 골프티", "status": "러닝", "img": "old/o98287249.jpg"}, {"name": "대나무 골프티", "status": "러닝", "img": "old/o25344809.jpg"}, {"name": "네온플러스 골프티 블랙에디션", "status": "러닝", "img": "old/o3182271.jpg"}]}, {"title": "티 홀더 / 그린 보수기", "items": [{"name": "거리측정 디봇", "status": "신규", "img": "hero/H22.jpg", "land": "land/L22.jpg"}]}, {"title": "골프 타올", "items": [{"name": "컬러 무지 타올", "status": "-", "img": "old/o61003031.jpg"}, {"name": "밀리터리 릴 클리너 타올", "status": "-", "img": "old/o567387.jpg"}, {"name": "프리미엄 릴 클리너 타올", "status": "러닝", "img": "old/o29330615.jpg"}, {"name": "마그넷 컬러 릴 클리너 타올", "status": "러닝", "img": "old/o3869254.jpg"}, {"name": "신형 볼타올", "status": "신규", "img": "hero/H19.jpg", "land": "land/L19.jpg"}]}, {"title": "훈련용품", "items": [{"name": "매직 손목 트레이너", "status": "러닝", "img": "old/o73759329.jpg"}, {"name": "매직 엘보우 트레이너", "status": "단종예정", "img": "old/o5008857.jpg"}, {"name": "매직 암 트레이너", "status": "단종예정", "img": "old/o80248446.jpg"}, {"name": "임팩트 스매쉬백", "status": "단종예정", "img": "old/o96032013.jpg"}, {"name": "스윙 T박스 스윙연습기", "status": "단종예정", "img": "old/o86310785.jpg"}]}, {"title": "아이디어상품", "items": [{"name": "헤드쿨 모자 아이스팩", "status": "러닝", "img": "old/o84372974.jpg"}, {"name": "스트랩 아이스백", "status": "러닝", "img": "old/o49426273.jpg"}]}]}, {"title": "장갑", "sections": [{"title": "합피", "items": [{"name": "스파이가이딩 합피 장갑", "status": "러닝", "img": "old/o48369062.jpg"}, {"name": "플렉스 핏 합피 골프장갑", "status": "러닝", "img": "old/o88580874.jpg"}, {"name": "플렉스 핏 솔리드 컬러 골프장갑", "status": "러닝", "img": "old/o24411993.jpg"}, {"name": "올 실리콘 골프장갑", "status": "러닝", "img": "old/o92659612.jpg"}, {"name": "퍼펙트 러쉬 합피장갑", "status": "러닝", "img": "old/o79803390.jpg"}, {"name": "레인플렉스 레인골프장갑", "status": "러닝", "img": "old/o86576306.jpg"}, {"name": "윈터글러브 겨울 골프장갑", "status": "러닝", "img": "old/o37046027.jpg"}, {"name": "윈터쉴드 겨울 골프장갑", "status": "러닝", "img": "old/o49809336.jpg"}, {"name": "웜 라이트 방한 겨울 골프장갑", "status": "러닝", "img": "old/o59305624.jpg"}, {"name": "골프장갑  A ·  카모", "status": "신규", "img": "hero/H09.jpg", "land": "land/L09.jpg"}, {"name": "골프장갑  B ·  매니큐어", "status": "신규", "img": "hero/H10.jpg", "land": "land/L10.jpg"}, {"name": "골프장갑  C ·  펀칭 카모", "status": "신규", "img": "hero/H11.jpg", "land": "land/L11.jpg"}]}, {"title": "반양피", "items": [{"name": "스파이가이딩 반양피 장갑", "status": "단종", "img": "old/o71539076.jpg"}]}, {"title": "양피", "items": [{"name": "스파이가이딩 양피 장갑", "status": "러닝", "img": "old/o36760160.jpg"}, {"name": "엘리트 핏 올양피 골프장갑", "status": "러닝", "img": "old/o11482976.jpg"}]}]}]</script>
+<script>
+{
+
+// 구글시트 실시간 반영 (GitHub Pages 등 정적 호스팅용): gviz JSONP로 미니맵 탭을 읽음
+const SHEET='1yaKPcXEcGeJunY-6uBsDhurnGZ-nCC8_30FyCYHal88';
+// 페이지에서 뺄 상품 (시트에 있어도 표시 안 함)
+const EXCLUDE = new Set(['VANO TEE 세트','VANO TEE 보관 캡','VANO TEE 매트용 티','VANO TEE 골프 공 홀더','그린보수기','그린보수기 + 볼마커','방수 파우치'].map(s=>s.replace(/[\s·]+/g,'')));
+const STATUS = new Set(['러닝', '신규', '단종예정', '단종', '품절', '-', '보류']);
+
+function _unused_parseCSV(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) {
+      if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+const norm = s => s.replace(/[\s·]+/g, '');
+
+function build(rows, imgmap) {
+  const groups = []; let cur = null, sec = null;
+  const cell = (r, j) => ((r && r[j]) || '').trim();
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i], b = cell(r, 1);
+    if (b === '품목') { cur = { title: cell(r, 2), sections: [] }; groups.push(cur); continue; }
+    if (b && b !== 'comment' && b !== '2027 ITEM LIST' && cur) {
+      sec = { title: b.replace(/\n/g, ' / '), items: [] }; cur.sections.push(sec); continue;
+    }
+    if (b || !sec) continue;
+    const nx = rows[i + 1] || [];
+    let names = false, isStat = false;
+    for (let j = 2; j < Math.max(r.length, 20); j++) {
+      const v = cell(r, j); if (!v) continue;
+      if (STATUS.has(v)) isStat = true; else names = true;
+    }
+    if (!names || isStat) continue;
+    let nextIsStat = false;
+    for (let j = 2; j < Math.max(nx.length, 20); j++) if (STATUS.has(cell(nx, j))) nextIsStat = true;
+    if (!nextIsStat) continue;
+    for (let j = 2; j < Math.max(r.length, 20); j++) {
+      const name = cell(r, j); if (!name) continue;
+      const status = cell(nx, j);
+      if (status === '보류') continue;
+      if (EXCLUDE.has(norm(name))) continue;
+      if (sec.title === '선글라스' && !/V[15]\b/.test(name)) continue;
+      const it = { name, status };
+      const im = imgmap[norm(name)];
+      if (im) Object.assign(it, im);
+      sec.items.push(it);
+    }
+  }
+  for (const g of groups) g.sections = g.sections.filter(s => s.items.length);
+  return groups.filter(g => g.sections.length);
+}
+
+
+function liveFromSheet(){
+  return Promise.all([
+    fetch('imgmap.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+    new Promise((res,rej)=>{const cb='__mm'+Date.now();const s=document.createElement('script');
+      window[cb]=j=>{delete window[cb];s.remove();res(j)};s.onerror=()=>{s.remove();rej()};
+      s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?gid=0&headers=0&range=A1:T400&tqx=responseHandler:'+cb+';out:json';
+      document.body.appendChild(s);setTimeout(rej,12000);})
+  ]).then(([map,j])=>{
+    if(!j||j.status!=='ok')throw 0;
+    const rows=j.table.rows.map(r=>(r.c||[]).map(c=>c&&c.v!=null?String(c.v):''));
+    return build(rows,map);
+  });
+}
+
+let D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EN={'가방류 / 커버류':'BAGS & COVERS','잡화/의류':'ACCESSORIES & APPAREL','기능성제품 / 악세사리 / 골프티':'FUNCTIONAL GEAR · ACCESSORIES · TEES','장갑':'GLOVES'};
+const isSun=(s)=>s.title==='선글라스';
+function badge(it,sec){
+  const nw=it.status==='신규'?'<span class="bd new">NEW</span>':'';
+  if(isSun(sec)) return '<span class="bds">'+nw+'<span class="bd go">IN PROGRESS</span></span>';
+  if(nw) return '<span class="bds">'+nw+'</span>';
+  if(it.status==='러닝') return '<span class="bds"><span class="bd run">RUNNING</span></span>';
+  if(it.status==='단종예정') return '<span class="bds"><span class="bd end">ENDING SOON</span></span>';
+  if(it.status==='단종') return '<span class="bds"><span class="bd end">DISCONTINUED</span></span>';
+  if(it.status==='품절') return '<span class="bds"><span class="bd out">SOLD OUT</span></span>';
+  return '';
+}
+let all=[];
+function count(){all=[];D.forEach(g=>g.sections.forEach(s=>s.items.forEach(it=>all.push(it))));
+document.getElementById('c-all').textContent=all.length;
+document.getElementById('c-new').textContent=all.filter(i=>i.status==='신규').length;}
+count();
+let idx=[];
+function render(v){
+  idx=[];
+  const html=D.map(g=>{
+    const secs=g.sections.map(s=>{
+      const items=s.items.filter(it=>v==='all'||it.status==='신규');
+      if(!items.length) return '';
+      return '<section class="sec"><h3>'+esc(s.title)+'<small>'+items.length+'</small></h3><div class="grid">'+items.map(it=>{
+        const k=idx.push(it)-1;
+        const im=it.img?'<button class="cardimg" data-k="'+k+'" aria-label="'+esc(it.name)+' 크게 보기"><img loading="lazy" src="'+esc(it.img)+'" alt="">'+badge(it,s)+'</button>'
+                       :'<div class="cardimg noimg">이미지 준비중'+badge(it,s)+'</div>';
+        return '<div class="card">'+im+'<div class="nm">'+esc(it.name)+'</div></div>';
+      }).join('')+'</div></section>';
+    }).join('');
+    return secs?'<div class="grp"><h2>'+esc(g.title)+(EN[g.title]?'<small>'+EN[g.title]+'</small>':'')+'</h2>'+secs+'</div>':'';
+  }).join('');
+  document.getElementById('list').innerHTML=html;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+}
+const view=()=>location.hash==='#new'?'new':'all';
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.v==='new'?'#new':'#all';}));
+addEventListener('hashchange',()=>render(view()));
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+let last=null;
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('.cardimg[data-k]');if(!b)return;
+  const it=idx[+b.dataset.k];last=b;
+  lb.scrollTop=0;lbimg.src=it.land||it.img;lbcap.textContent=it.name;lb.classList.add('on');document.getElementById('lbx').focus();
+});
+const close=()=>{lb.classList.remove('on');lbimg.removeAttribute('src');last&&last.focus();};
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close();});
+addEventListener('claude:export',e=>e.detail.setRows('#list',all.map(i=>({'상품명':i.name,'상태':i.status}))));
+render(view());
+const apply=g=>{if(Array.isArray(g)&&g.length){D=g;count();render(view());return true}};
+fetch('api/items',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!(j&&apply(j.groups)))throw 0}).catch(()=>{ if(location.hostname.endsWith('github.io')) liveFromSheet().then(apply).catch(()=>{}); });
+}
+</script>
+</body>
+</html>
